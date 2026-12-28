@@ -1,0 +1,287 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Syllvix Brand & shadcn/ui-aligned Design Tokens
+ * Deep Academic Navy + Signature Syllvix Royal Blue + Indigo Violet + Cyan Pulse + Mint + Amber
+ */
+@theme inline {
+  --color-navy: #0c1538;
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-border: var(--brand-border);
+  --color-brand-violet: var(--brand-violet);
+  --color-brand-cyan: #06b6d4;
+  --color-brand-mint: #10b981;
+  --color-brand-amber: #f59e0b;
+
+  /* shadcn/ui compatible semantic tokens */
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--ink-primary);
+  --color-card: var(--bg-card);
+  --color-card-foreground: var(--ink-primary);
+  --color-muted: var(--bg-muted);
+  --color-muted-foreground: var(--ink-muted);
+  --color-border: var(--border-subtle);
+  --color-ring: var(--brand);
+
+  /* Existing workspace token aliases */
+  --color-surface-canvas: var(--bg-canvas);
+  --color-surface-card: var(--bg-card);
+  --color-surface-muted: var(--bg-muted);
+  --color-border-subtle: var(--border-subtle);
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+
+  --font-sans: var(--font-manrope), var(--font-bengali), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --brand: #335cff;
+  --brand-hover: #2448e5;
+  --brand-soft: rgba(51, 92, 255, 0.1);
+  --brand-border: rgba(51, 92, 255, 0.25);
+  --brand-violet: #7c3aed;
+
+  --bg-canvas: #f6f8fd;
+  --bg-card: #ffffff;
+  --bg-muted: #edf1f9;
+  --border-subtle: #dfe6f3;
+  --ink-primary: #0b122b;
+  --ink-secondary: #33415c;
+  --ink-muted: #647492;
+  --ring-track: #e2e8f4;
+  --spotlight-color: rgba(51, 92, 255, 0.11);
+}
+
+.dark {
+  --brand: #5b7cff;
+  --brand-hover: #4a6cf5;
+  --brand-soft: rgba(91, 124, 255, 0.16);
+  --brand-border: rgba(91, 124, 255, 0.34);
+  --brand-violet: #9b6dff;
+
+  --bg-canvas: #070b1a;
+  --bg-card: #0e152c;
+  --bg-muted: #151f3d;
+  --border-subtle: #1f2d52;
+  --ink-primary: #f1f5ff;
+  --ink-secondary: #c9d4ec;
+  --ink-muted: #8ea0c4;
+  --ring-track: #1f2d52;
+  --spotlight-color: rgba(91, 124, 255, 0.2);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Brand gradient utility */
+.text-brand-gradient {
+  background-image: linear-gradient(110deg, #335cff 0%, #7c3aed 52%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .text-brand-gradient {
+  background-image: linear-gradient(110deg, #6e8eff 0%, #a78bfa 52%, #22d3ee 100%);
+}
+
+.bg-brand-gradient {
+  background-image: linear-gradient(135deg, #0c1538 0%, #1d3282 48%, #335cff 100%);
+}
+
+/* React Bits-inspired ShinyText animation */
+@keyframes syllvix-shine {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+.syllvix-shiny-text {
+  background-image: linear-gradient(
+    115deg,
+    var(--brand) 25%,
+    #22d3ee 45%,
+    #a78bfa 55%,
+    var(--brand) 75%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: syllvix-shine 4.2s linear infinite;
+}
+
+/* Subtle aurora ambient motion */
+@keyframes syllvix-aurora {
+  0%,
+  100% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(-48%, -12px, 0) scale(1.06);
+    opacity: 0.92;
+  }
+}
+
+.syllvix-aurora {
+  animation: syllvix-aurora 11s ease-in-out infinite;
+}
+
+/* Open-source–style drifting aurora orbs (GPU transform only) */
+@keyframes syllvix-drift-1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(28px, 22px, 0) scale(1.08); }
+}
+@keyframes syllvix-drift-2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-24px, 30px, 0) scale(1.06); }
+}
+@keyframes syllvix-drift-3 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(18px, -22px, 0) scale(1.09); }
+}
+
+.syllvix-drift-1 { animation: syllvix-drift-1 14s ease-in-out infinite; }
+.syllvix-drift-2 { animation: syllvix-drift-2 17s ease-in-out infinite; }
+.syllvix-drift-3 { animation: syllvix-drift-3 12s ease-in-out infinite; }
+
+/* Dot matrix pattern backgrounds */
+.syllvix-dot-pattern {
+  background-image: radial-gradient(rgba(51, 92, 255, 0.22) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+}
+.dark .syllvix-dot-pattern {
+  background-image: radial-gradient(rgba(125, 152, 255, 0.22) 1.25px, transparent 1.25px);
+}
+.syllvix-dot-pattern-light {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.15px, transparent 1.15px);
+  background-size: 24px 24px;
+}
+
+/* Smooth animated rotating conic border beam (Magic UI / Aceternity style) */
+@keyframes syllvix-beam {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.syllvix-border-beam {
+  background: linear-gradient(120deg, #335cff, #22d3ee, #7c3aed, #34d399, #335cff);
+  background-size: 280% 280%;
+  animation: syllvix-beam 6.5s ease infinite;
+}
+
+/* Seamless infinite marquee ribbon */
+@keyframes syllvix-marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.syllvix-marquee {
+  animation: syllvix-marquee-scroll 30s linear infinite;
+}
+.syllvix-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle section harmonic tonal bands */
+.bg-band-tint {
+  background-image: linear-gradient(
+    180deg,
+    var(--bg-canvas) 0%,
+    rgba(51, 92, 255, 0.035) 50%,
+    var(--bg-canvas) 100%
+  );
+}
+.dark .bg-band-tint {
+  background-image: linear-gradient(
+    180deg,
+    var(--bg-canvas) 0%,
+    rgba(91, 124, 255, 0.065) 50%,
+    var(--bg-canvas) 100%
+  );
+}
+
+.bg-band-navy {
+  background-color: #0b122e;
+  background-image:
+    radial-gradient(ellipse 65% 55% at 15% 15%, rgba(51, 92, 255, 0.28), transparent 70%),
+    radial-gradient(ellipse 55% 55% at 85% 85%, rgba(124, 58, 237, 0.24), transparent 70%),
+    radial-gradient(ellipse 45% 45% at 55% 50%, rgba(6, 182, 212, 0.12), transparent 70%);
+}
+
+/* Subtle grid pattern for hero & accent surfaces */
+.bg-academic-grid {
+  background-image:
+    linear-gradient(to right, rgba(51, 92, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(51, 92, 255, 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.dark .bg-academic-grid {
+  background-image:
+    linear-gradient(to right, rgba(91, 124, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(91, 124, 255, 0.08) 1px, transparent 1px);
+}
+
+/* Crisp subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--ink-muted) 28%, transparent);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--ink-muted) 48%, transparent);
+}
+
+/* WCAG 2.1 AA focus ring */
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion users */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .syllvix-shiny-text,
+  .syllvix-aurora,
+  .syllvix-drift-1,
+  .syllvix-drift-2,
+  .syllvix-drift-3,
+  .syllvix-border-beam,
+  .syllvix-marquee {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
